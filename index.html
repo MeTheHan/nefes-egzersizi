@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nefes Egzersizleri - 20+ Teknik</title>
+    <style>
+        :root {
+            --primary-color: #4a90e2;
+            --secondary-color: #50c9c3;
+            --accent-color: #ff6b6b;
+            --light-color: #f7f9fc;
+            --dark-color: #2c3e50;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light-color);
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .intro {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .intro p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 1.5rem;
+        }
+        
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .filter-btn {
+            background: white;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            padding: 0.5rem 1.5rem;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        .exercise-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .exercise-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        
+        .exercise-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .exercise-card-header {
+            padding: 1.5rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+        }
+        
+        .exercise-card-header h3 {
+            margin-bottom: 0.5rem;
+        }
+        
+        .exercise-card-body {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .exercise-card-body p {
+            margin-bottom: 1rem;
+            flex-grow: 1;
+        }
+        
+        .exercise-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .exercise-tag {
+            background: #f0f7ff;
+            color: var(--primary-color);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: var(--transition);
+            text-decoration: none;
+            text-align: center;
+        }
+        
+        .btn:hover {
+            background-color: #3a7bc8;
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+        
+        .btn-outline:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        .exercise-detail {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 3rem;
+            display: none;
+        }
+        
+        .active {
+            display: block;
+        }
+        
+        .breathing-circle {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            margin: 2rem auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            position: relative;
+            overflow: hidden;
+            transition: transform 4s ease-in-out;
+        }
+        
+        .circle-inner {
+            width: 80%;
+            height: 80%;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        
+        .timer {
+            font-size: 2rem;
+            text-align: center;
+            margin: 1rem 0;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+        
+        .instructions {
+            margin: 2rem 0;
+            padding: 1.5rem;
+            background-color: #f0f7ff;
+            border-radius: 8px;
+        }
+        
+        .instructions h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        
+        .instructions ol {
+            padding-left: 1.5rem;
+        }
+        
+        .instructions li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .benefits {
+            margin: 2rem 0;
+            padding: 1.5rem;
+            background-color: #f9fff0;
+            border-radius: 8px;
+        }
+        
+        .benefits h3 {
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+        }
+        
+        .benefits ul {
+            padding-left: 1.5rem;
+        }
+        
+        .benefits li {
+            margin-bottom: 0.5rem;
+        }
+        
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+        
+        @media (max-width: 768px) {
+            .exercise-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .breathing-circle {
+                width: 200px;
+                height: 200px;
+            }
+            
+            .controls {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Nefes Egzersizleri</h1>
+            <p>20+ farklı teknikle stresi azaltın, odaklanın ve rahatlayın</p>
+        </div>
+    </header>
+    
+    <main class="container">
+        <section class="intro">
+            <h2>Nefesin Gücünü Keşfedin</h2>
+            <p>Doğru nefes teknikleri, stres seviyenizi azaltmanıza, odaklanmanızı artırmanıza ve genel sağlığınızı iyileştirmenize yardımcı olabilir. Aşağıdaki egzersizlerden birini seçin ve nefesinizin gücünü deneyimleyin.</p>
+        </section>
+        
+        <div class="filter-buttons">
+            <button class="filter-btn active" data-filter="all">Tümü</button>
+            <button class="filter-btn" data-filter="rahatlama">Rahatlama</button>
+            <button class="filter-btn" data-filter="odaklanma">Odaklanma</button>
+            <button class="filter-btn" data-filter="enerji">Enerji</button>
+            <button class="filter-btn" data-filter="uyku">Uyku</button>
+            <button class="filter-btn" data-filter="yoga">Yoga</button>
+        </div>
+        
+        <section class="exercise-grid">
+            <!-- 4-7-8 Nefes Tekniği -->
+            <div class="exercise-card" data-category="rahatlama,uyku">
+                <div class="exercise-card-header">
+                    <h3>4-7-8 Nefes Tekniği</h3>
+                    <p>Dr. Andrew Weil tarafından geliştirilen rahatlatıcı teknik</p>
+                </div>
+                <div class="exercise-card-body">
+                    <div class="exercise-tags">
+                        <span class="exercise-tag">Rahatlama</span>
+                        <span class="exercise-tag">Uyku</span>
+                        <span class="exercise-tag">Anksiyete</span>
+                    </div>
+                    <p>Bu teknik, anksiyeteyi azaltmak ve uykuya dalmaya yardımcı olmak için tasarlanmıştır.</p>
+                    <button class="btn start-exercise" data-exercise="478">Egzersize Başla</button>
+                </div>
+            </div>
+            
+            <!-- Kare Nefes Alma -->
+            <div class="exercise-card" data-category="odaklanma,rahatlama">
+                <div class="exercise-card-header">
+                    <h3>Kare Nefes Alma</h3>
+                    <p>Denge ve odaklanma için ideal teknik</p>
+                </div>
+                <div class="exercise-card-body">
+                    <div class="exercise-tags">
+                        <span class="exercise-tag">Odaklanma</span>
+                        <span class="exercise-tag">Rahatlama</span>
+                        <span class="exercise-tag">Denge</span>
+                    </div>
+                    <p>Bu dengeleme tekniği, stresi azaltmak ve odaklanmayı artırmak için idealdir.</p>
+                    <button class="btn start-exercise" data-exercise="square">Egzersize Başla</button>
+                </div>
+            </div>
+            
+            <!-- Diyafram Nefesi -->
+            <div class="exercise-card" data-category="rahatlama,yoga">
+                <div class="exercise-card-header">
+                    <h3>Diyafram Nefesi</h3>
+                    <p>Temel derin nefes tekniği</p>
+                </div>
+                <div class="exercise-card-body">
+                    <div class="exercise-tags">
+                        <span class="exercise-tag">Rahatlama</span>
+                        <span class="exercise-tag">Yoga</span>
+                        <span class="exercise-tag">Temel</span>
+                    </div>
+                    <p>Derin diyafram nefesi, rahatlamayı teşvik eder ve akciğer kapasitesini artırır.</p>
+                    <button class="btn start-exercise" data-exercise="diaphragm">Egzersize Başla</button>
+                </div>
+            </div>
+            
+            <!-- Nadi Shodhana -->
+            <div class="exercise-card" data-category="odaklanma,yoga">
+                <div class="exercise-card-header">
+                    <h3>Nadi Shodhana</h3>
+                    <p>Alternatif burun deliği nefesi</p>
+                </div>
+                <div class="exercise-card-body">
+                    <div class="exercise-tags">
+                        <span class="exercise-tag">Odaklanma</span>
+                        <span class="exercise-tag">Yoga</span>
+                        <span class="exercise-tag">Denge</span>
+                    </div>
+                    <p>Bu alternatif burun deliği nefesi, zihni sakinleştirir ve denge sağlar.</p>
+                    <button class="btn start-exercise" data-exercise="nadi">Egzersize Başla</button>
+                </div>
+            </div>
+            
+            <!-- Büzük Dudak Nefesi -->
+            <div class="exercise-card" data-category="rahatlama">
+                <div class="exercise-card-header">
+                    <h3>Büzük Dudak Nefesi</h3>
+                    <p>Nefes darlığı için faydalı teknik</p>
+                </div>
+                <div class="exercise-card-body">
+                    <div class="exercise-tags">
+                        <span class="exercise-tag">Rahatlama</span>
+                        <span class="exercise-tag">Nefes Darlığı</span>
+                    </div>
+                    <p>Bu teknik, nefes darlığını hafifletmek ve nefes kontrolünü geliştirmek için kullanılır.</p>
+                    <button class="btn start-exercise" data-exercise="pursed">Egzersize Başla</button>
+                </div>
+            </div>
+            
+            <!-- Lion's Breath (Aslan Nefesi) -->
+            <div class="exercise-card" data-category="enerji,yoga">
+                <div class="exercise-card-header">
+                    <h3>Lion's Breath (Aslan Nefesi)</h3>
+                    <p>Enerji veren ve gerginliği azaltan teknik</p>
+                </div>
+                <div class="exercise-card-body">
+                    <div class="exercise-tags">
+                        <span class="exercise-tag">Enerji</span>
+                        <span class="exercise-tag">Yoga</span>
+                        <span class="exercise-tag">Gerginlik</span>
+                    </div>
+                    <p>Bu enerjik nefes tekniği, gerginliği azaltır ve yüz kaslarını rahatlatır.</p>
+                    <button class="btn start-exercise" data-exercise="lion">Egzersize Başla</button>
+                </div>
+            </div>
+            
+            <!-- Kapalabhati -->
+            <div class="exercise-card" data-category="enerji,yoga">
+                <div class="exercise-card-header">
+                    <h3>Kapalabhati</h3>
+                    <p>Parlayan kafatası nefesi</p>
+                </div>
+                <div class="exercise-card-body">
+                    <div class="exercise-tags">
+                        <span class="exercise-tag">Enerji</span>
+                        <span class="exercise-tag">Yoga</span>
+                        <span class="exercise-tag">Detoks</span>
+                    </div>
+                    <p>Bu güçlü nefes tekniği, enerji seviyelerini yükseltir ve detoks etkisi yapar.</p>
+                    <button class="btn start-exercise" data-exercise="kapalabhati">Egzersize Başla</button>
+                </div>
+            </div>
+            
+            <!-- Bhramari -->
+            <div class="exercise-card" data-category="rahatlama,uyku">
+                <div class="exercise-card-header">
+                    <h3>Bhramari</h3>
+                    <p>Arı vızıltısı nefesi</p>
+                </div>
+                <div class="exercise-card-body">
+                    <div class="exercise-tags">
+                        <span class="exercise-tag">Rahatlama</span>
+                        <span class="exercise-tag">Uyku</span>
+                        <span class="exercise-tag">Anksiyete</span>
+                    </div>
+                    <p>Bu teknik, vızıltı sesi çıkararak anksiyeteyi azaltır ve zihni sakinleştirir.</p>
+                    <button class="btn start-exercise" data-exercise="bhramari">Egzersize Başla</button>
+                </div>
+            </div>
+            
+            <!-- Sitali -->
+            <div class="exercise-card" data-category="rahatlama,enerji">
+                <div class="exercise-card-header">
+                    <h3>Sitali</h3>
+                    <p>Soğutucu nefes</p>
+                </div>
+                <div class="exercise-card-body">
+                    <div class="exercise-tags">
+                        <span class="exercise-tag">Rahatlama</span>
+                        <span class="exercise-tag">Enerji</span>
+                        <span class="exercise-tag">Soğutucu</span>
+                    </div>
+                    <p>Bu teknik, vücut ısısını düşürür ve sakinleştirici bir etki yaratır.</p>
+                    <button class="btn start-exercise" data-exercise="sitali">Egzersize Başla</button>
+                </div>
+            </div>
+            
+            <!-- Ujjayi -->
+            <div class="exercise-card" data-category="odaklanma,yoga">
+                <div class="exercise-card-header">
+                    <h3>Ujjayi</h3>
+                    <p>Okyanus nefesi</p>
+                </div>
+                <div class="exercise-card-body">
+                    <div class="exercise-tags">
+                        <span class="exercise-tag">Odaklanma</span>
+                        <span class="exercise-tag">Yoga</span>
+                        <span class="exercise-tag">Isıtıcı</span>
+                    </div>
+                    <p>Bu teknik, okyanus sesine benzer bir ses çıkararak odaklanmayı artırır.</p>
+                    <button class="btn start-exercise" data-exercise="ujjayi">Egzersize Başla</button>
+                </div>
+            </div>
+            
+            <!-- Box Breathing -->
+            <div class="exercise-card" data-category="odaklanma,rahatlama">
+                <div class="exercise-card-header">
+                    <h3>Box Breathing</h3>
+                    <p>Navy SEALs tarafından kullanılan teknik</p>
+                </div>
+                <div class="exercise-card-body">
+                    <div class="exercise-tags">
+                        <span class="exercise-tag">Odaklanma</span>
+                        <span class="exercise-tag">Rahatlama</span>
+                        <span class="exercise-tag">Stres</span>
+                    </div>
+                    <p>Bu teknik, Navy SEALs tarafından stresli durumlarda sakin kalmak için kullanılır.</p>
+                    <button class="btn start-exercise" data-exercise="box">Egzersize Başla</button>
+                </div>
+            </div>
+            
+            <!-- 5-5-5 Nefes Tekniği -->
+            <div class="exercise-card" data-category="rahatlama,uyku">
+                <div class="exercise-card-header">
+                    <h3>5-5-5 Nefes Tekniği</h3>
+                    <p>Basit ve etkili rahatlama tekniği</p>
+                </div>
+                <div class="exercise-card-body">
+                    <div class="exercise-tags">
+                        <span class="exercise-tag">Rahatlama</span>
+                        <span class="exercise-tag">Uyku</span>
+                        <span class="exercise-tag">Basit</span>
+                    </div>
+                    <p>Bu basit teknik, hızlı rahatlama sağlamak için 5 saniyelik periyotlar kullanır.</p>
+                    <button class="btn start-exercise" data-exercise="555">Egzersize Başla</button>
+                </div>
+            </div>
+            
+            <!-- Buteyko Nefes Tekniği -->
+            <div class="exercise-card" data-category="rahatlama">
+                <div class="exercise-card-header">
+                    <h3>Buteyko Nefes Tekniği</h3>
+                    <p>Astım ve anksiyete için faydalı</p>
+                </div>
+                <div class="exercise-card-body">
+                    <div class="exercise-tags">
+                        <span class="exercise-tag">Rahatlama</span>
+                        <span class="exercise-tag">Astım</span>
+                        <span class="exercise-tag">Anksiyete</span>
+                    </div>
+                    <p>Bu teknik, daha az nefes alarak vücudun oksijen kullanımını optimize etmeyi hedefler.</p>
+                    <button class="btn start-exercise" data-exercise="buteyko">Egzersize Başla</button>
+                </div>
+            </div>
+            
+            <!-- Wim Hof Nefes Tekniği -->
+            <div class="exercise-card" data-category="enerji">
+                <div class="exercise-card-header">
+                    <h3>Wim Hof Nefes Tekniği</h3>
+                    <p>Buz Adam'ın enerji tekniği</p>
+                </div>
+                <div class="exercise-card-body">
+                    <div class="exercise-tags">
+                        <span class="exercise-tag">Enerji</span>
+                        <span class="exercise-tag">Bağışıklık</span>
+                        <span class="exercise-tag">Dayanıklılık</span>
+                    </div>
+                    <p>Bu güçlü teknik, enerji seviyelerini artırır ve bağışıklık sistemini güçlendirir.</p>
+                    <button class="btn start-exercise" data-exercise="wimhof">Egzersize Başla</button>
+                </div>
+            </div>
+            
+            <!-- Holotropik Nefes -->
+            <div class="exercise-card" data-category="rahatlama">
+                <div class="exercise-card-header">
+                    <h3>Holotropik Nefes</h3>
+                    <p>Bilinç durumunu değiştiren teknik</p>
+                </div>
+                <div class="exercise-card-body">
+                    <div class="exercise-tags">
+                        <span class="exercise-tag">Rahatlama</span>
+                        <span class="exercise-tag">Bilinç</span>
+                        <span class="exercise-tag">Terapi</span>
+                    </div>
+                    <p>Bu teknik, hızlı ve derin nefes alarak bilinç durumunu değiştirmeyi hedefler.</p>
+                    <button class="btn start-exercise" data-exercise="holotropic">Egzersize Başla</button>
+                </div>
+            </div>
+            
+            <!-- 2:1 Nefes Oranı -->
+            <div class="exercise-card" data-category="rahatlama,yoga">
+                <div class="exercise-card-header">
+                    <h3>2:1 Nefes Oranı</h3>
+                    <p>Nefes vermeyi vurgulayan teknik</p>
+                </div>
+                <div class="exercise-card-body">
+                    <div class="exercise-tags">
+                        <span class="exercise-tag">Rahatlama</span>
+                        <span class="exercise-tag">Yoga</span>
+                        <span class="exercise-tag">Oran</span>
+                    </div>
+                    <p>Bu teknik, nefes verme süresini nefes alma süresinin iki katı yaparak rahatlamayı teşvik eder.</p>
+                    <button class="btn start-exercise" data-exercise="ratio21">Egzersize Başla</button>
+                </div>
+            </div>
+            
+            <!-- Nefes Tutma Tekniği -->
+            <div class="exercise-card" data-category="odaklanma">
+                <div class="exercise-card-header">
+                    <h3>Nefes Tutma Tekniği</h3>
+                    <p>Konsantrasyon ve dayanıklılık için</p>
+                </div>
+                <div class="exercise-card-body">
+                    <div class="exercise-tags">
+                        <span class="exercise-tag">Odaklanma</span>
+                        <span class="exercise-tag">Dayanıklılık</span>
+                        <span class="exercise-tag">Konsantrasyon</span>
+                    </div>
+                    <p>Bu teknik, nefes tutma sürelerini kademeli olarak artırarak konsantrasyonu geliştirir.</p>
+                    <button class="btn start-exercise" data-exercise="breathhold">Egzersize Başla</button>
+                </div>
+            </div>
+            
+            <!-- Çanak Nefesi -->
+            <div class="exercise-card" data-category="rahatlama,yoga">
+                <div class="exercise-card-header">
+                    <h3>Çanak Nefesi</h3>
+                    <p>Üç bölmeli tam nefes</p>
+                </div>
+                <div class="exercise-card-body">
+                    <div class="exercise-tags">
+                        <span class="exercise-tag">Rahatlama</span>
+                        <span class="exercise-tag">Yoga</span>
+                        <span class="exercise-tag">Tam Nefes</span>
+                    </div>
+                    <p>Bu teknik, nefesi karın, göğüs ve köprücük kemiği bölgelerine yayarak tam nefes almayı öğretir.</p>
+                    <button class="btn start-exercise" data-exercise="threePart">Egzersize Başla</button>
+                </div>
+            </div>
+            
+            <!-- Sama Vritti -->
+            <div class="exercise-card" data-category="odaklanma,yoga">
+                <div class="exercise-card-header">
+                    <h3>Sama Vritti</h3>
+                    <p>Eşit nefes tekniği</p>
+                </div>
+                <div class="exercise-card-body">
+                    <div class="exercise-tags">
+                        <span class="exercise-tag">Odaklanma</span>
+                        <span class="exercise-tag">Yoga</span>
+                        <span class="exercise-tag">Denge</span>
+                    </div>
+                    <p>Bu teknik, nefes alma ve verme sürelerini eşitleyerek zihinsel denge sağlar.</p>
+                    <button class="btn start-exercise" data-exercise="samavritti">Egzersize Başla</button>
+                </div>
+            </div>
+            
+            <!-- Visama Vritti -->
+            <div class="exercise-card" data-category="rahatlama,yoga">
+                <div class="exercise-card-header">
+                    <h3>Visama Vritti</h3>
+                    <p>Eşit olmayan nefes tekniği</p>
+                </div>
+                <div class="exercise-card-body">
+                    <div class="exercise-tags">
+                        <span class="exercise-tag">Rahatlama</span>
+                        <span class="exercise-tag">Yoga</span>
+                        <span class="exercise-tag">Enerji</span>
+                    </div>
+                    <p>Bu teknik, nefes alma ve verme sürelerini farklı oranlarda ayarlayarak farklı etkiler yaratır.</p>
+                    <button class="btn start-exercise" data-exercise="visamavritti">Egzersize Başla</button>
+                </div>
+            </div>
+            
+            <!-- Dirga Pranayama -->
+            <div class="exercise-card" data-category="rahatlama,yoga">
+                <div class="exercise-card-header">
+                    <h3>Dirga Pranayama</h3>
+                    <p>Üç parçalı nefes</p>
+                </div>
+                <div class="exercise-card-body">
+                    <div class="exercise-tags">
+                        <span class="exercise-tag">Rahatlama</span>
+                        <span class="exercise-tag">Yoga</span>
+                        <span class="exercise-tag">Tam Nefes</span>
+                    </div>
+                    <p>Bu teknik, nefesi üç bölgeye yayarak tam ve derin nefes almayı öğretir.</p>
+                    <button class="btn start-exercise" data-exercise="dirga">Egzersize Başla</button>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 4-7-8 Nefes Tekniği Detay -->
+        <section id="exercise-478" class="exercise-detail">
+            <h2>4-7-8 Nefes Tekniği</h2>
+            <div class="instructions">
+                <h3>Talimatlar:</h3>
+                <ol>
+                    <li>Rahat bir pozisyonda oturun veya uzanın</li>
+                    <li>Dilinizin ucunu üst ön dişlerinizin hemen arkasındaki dokunun üzerine yerleştirin</li>
+                    <li>Tüm nefesi ağzınızdan tamamen verin</li>
+                    <li>Ağzınızı kapatın ve 4 saniye boyunca burnunuzdan sessizce nefes alın</li>
+                    <li>Nefesinizi 7 saniye tutun</li>
+                    <li>Ağzınızdan 8 saniye boyunca yavaşça nefes verin</li>
+                    <li>Bu döngüyü 4 kez tekrarlayın</li>
+                </ol>
+            </div>
+            
+            <div class="benefits">
+                <h3>Faydaları:</h3>
+                <ul>
+                    <li>Anksiyeteyi azaltır</li>
+                    <li>Uykuya dalmayı kolaylaştırır</li>
+                    <li>Stres seviyelerini düşürür</li>
+                    <li>Kan basıncını düzenler</li>
+                    <li>Sindirimi iyileştirir</li>
+                </ul>
+            </div>
+            
+            <div class="breathing-circle" id="circle-478">
+                <div class="circle-inner">
+                    <span id="breath-text-478">Nefes Al</span>
+                    <span id="phase-text-478">4 saniye</span>
+                </div>
+            </div>
+            
+            <div class="timer" id="timer-478">4:00</div>
+            
+            <div class="controls">
+                <button class="btn" id="start-478">Başlat</button>
+                <button class="btn" id="pause-478">Duraklat</button>
+                <button class="btn" id="reset-478">Sıfırla</button>
+                <button class="btn btn-outline back-to-list">Listeye Dön</button>
+            </div>
+        </section>
+        
+        <!-- Kare Nefes Alma Detay -->
+        <section id="exercise-square" class="exercise-detail">
+            <h2>Kare Nefes Alma</h2>
+            <div class="instructions">
+                <h3>Talimatlar:</h3>
+                <ol>
+                    <li>Rahat bir pozisyonda oturun</li>
+                    <li>4 saniye boyunca burnunuzdan yavaşça nefes alın</li>
+                    <li>Nefesinizi 4 saniye tutun</li>
+                    <li>4 saniye boyunca burnunuzdan yavaşça nefes verin</li>
+                    <li>Nefes verme sonrası 4 saniye bekleyin</li>
+                    <li>Bu döngüyü 5-10 dakika boyunca tekrarlayın</li>
+                </ol>
+            </div>
+            
+            <div class="benefits">
+                <h3>Faydaları:</h3>
+                <ul>
+                    <li>Stresi azaltır</li>
+                    <li>Odaklanmayı artırır</li>
+                    <li>Duygusal denge sağlar</li>
+                    <li>Konsantrasyonu geliştirir</li>
+                    <li>Panik atakları hafifletir</li>
+                </ul>
+            </div>
+            
+            <div class="breathing-circle" id="circle-square">
+                <div class="circle-inner">
+                    <span id="breath-text-square">Nefes Al</span>
+                    <span id="phase-text-square">4 saniye</span>
+                </div>
+            </div>
+            
+            <div class="timer" id="timer-square">5:00</div>
+            
+            <div class="controls">
+                <button class="btn" id="start-square">Başlat</button>
+                <button class="btn" id="pause-square">Duraklat</button>
+                <button class="btn" id="reset-square">Sıfırla</button>
+                <button class="btn btn-outline back-to-list">Listeye Dön</button>
+            </div>
+        </section>
+        
+        <!-- Diğer egzersizler için benzer detay bölümleri eklenebilir -->
+        
+    </main>
+    
+    <footer>
+        <div class="container">
+            <p>© 2025 Nefes Egzersizleri - Tüm hakları saklıdır</p>
+            <p>Bu web sitesi sadece bilgilendirme amaçlıdır. Ciddi sağlık sorunlarınız varsa lütfen bir doktora danışın.</p>
+        </div>
+    </footer>
+    
+    <script>
+        // Filtreleme işlevselliği
+        document.querySelectorAll('.filter-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const filter = this.getAttribute('data-filter');
+                
+                // Aktif butonu güncelle
+                document.querySelectorAll('.filter-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                this.classList.add('active');
+                
+                // Egzersiz kartlarını filtrele
+                document.querySelectorAll('.exercise-card').forEach(card => {
+                    if (filter === 'all' || card.getAttribute('data-category').includes(filter)) {
+                        card.style.display = 'flex';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+        
+        // Egzersiz kartlarına tıklama işlevselliği
+        document.querySelectorAll('.start-exercise').forEach(button => {
+            button.addEventListener('click', function() {
+                const exerciseId = this.getAttribute('data-exercise');
+                
+                // Tüm egzersiz detaylarını gizle
+                document.querySelectorAll('.exercise-detail').forEach(detail => {
+                    detail.classList.remove('active');
+                });
+                
+                // Egzersiz listesini gizle
+                document.querySelector('.exercise-grid').style.display = 'none';
+                document.querySelector('.filter-buttons').style.display = 'none';
+                document.querySelector('.intro').style.display = 'none';
+                
+                // Seçilen egzersizi göster
+                document.getElementById(`exercise-${exerciseId}`).classList.add('active');
+            });
+        });
+        
+        // Listeye dön butonu
+        document.querySelectorAll('.back-to-list').forEach(button => {
+            button.addEventListener('click', function() {
+                // Tüm egzersiz detaylarını gizle
+                document.querySelectorAll('.exercise-detail').forEach(detail => {
+                    detail.classList.remove('active');
+                });
+                
+                // Egzersiz listesini göster
+                document.querySelector('.exercise-grid').style.display = 'grid';
+                document.querySelector('.filter-buttons').style.display = 'flex';
+                document.querySelector('.intro').style.display = 'block';
+            });
+        });
+        
+        // 4-7-8 Nefes Tekniği için zamanlayıcı
+        let timer478;
+        let isRunning478 = false;
+        let timeLeft478 = 240; // 4 dakika
+        let phase478 = 0; // 0: nefes al, 1: tut, 2: nefes ver
+        let phaseTime478 = 0;
+        
+        document.getElementById('start-478').addEventListener('click', function() {
+            if (!isRunning478) {
+                isRunning478 = true;
+                timer478 = setInterval(updateTimer478, 1000);
+                startBreathingAnimation478();
+            }
+        });
+        
+        document.getElementById('pause-478').addEventListener('click', function() {
+            clearInterval(timer478);
+            isRunning478 = false;
+        });
+        
+        document.getElementById('reset-478').addEventListener('click', function() {
+            clearInterval(timer478);
+            isRunning478 = false;
+            timeLeft478 = 240;
+            phase478 = 0;
+            phaseTime478 = 0;
+            updateDisplay478();
+            resetBreathingAnimation478();
+        });
+        
+        function updateTimer478() {
+            if (timeLeft478 <= 0) {
+                clearInterval(timer478);
+                isRunning478 = false;
+                return;
+            }
+            
+            timeLeft478--;
+            phaseTime478++;
+            
+            // Faz değişimlerini kontrol et
+            if (phase478 === 0 && phaseTime478 >= 4) { // Nefes alma fazı
+                phase478 = 1;
+                phaseTime478 = 0;
+            } else if (phase478 === 1 && phaseTime478 >= 7) { // Tutma fazı
+                phase478 = 2;
+                phaseTime478 = 0;
+            } else if (phase478 === 2 && phaseTime478 >= 8) { // Nefes verme fazı
+                phase478 = 0;
+                phaseTime478 = 0;
+            }
+            
+            updateDisplay478();
+        }
+        
+        function updateDisplay478() {
+            const minutes = Math.floor(timeLeft478 / 60);
+            const seconds = timeLeft478 % 60;
+            document.getElementById('timer-478').textContent = `${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+            
+            // Faz bilgisini güncelle
+            const breathText = document.getElementById('breath-text-478');
+            const phaseText = document.getElementById('phase-text-478');
+            
+            switch(phase478) {
+                case 0:
+                    breathText.textContent = "Nefes Al";
+                    phaseText.textContent = `${4 - phaseTime478} saniye`;
+                    break;
+                case 1:
+                    breathText.textContent = "Tut";
+                    phaseText.textContent = `${7 - phaseTime478} saniye`;
+                    break;
+                case 2:
+                    breathText.textContent = "Nefes Ver";
+                    phaseText.textContent = `${8 - phaseTime478} saniye`;
+                    break;
+            }
+        }
+        
+        function startBreathingAnimation478() {
+            const circle = document.getElementById('circle-478');
+            
+            const animation = setInterval(() => {
+                if (!isRunning478) {
+                    clearInterval(animation);
+                    return;
+                }
+                
+                switch(phase478) {
+                    case 0: // Nefes al (4 saniye)
+                        circle.style.transform = "scale(1.2)";
+                        break;
+                    case 1: // Tut (7 saniye)
+                        // Ölçek sabit kalır
+                        break;
+                    case 2: // Nefes ver (8 saniye)
+                        circle.style.transform = "scale(1)";
+                        break;
+                }
+            }, 100);
+        }
+        
+        function resetBreathingAnimation478() {
+            const circle = document.getElementById('circle-478');
+            const breathText = document.getElementById('breath-text-478');
+            const phaseText = document.getElementById('phase-text-478');
+            
+            circle.style.transform = "scale(1)";
+            breathText.textContent = "Nefes Al";
+            phaseText.textContent = "4 saniye";
+        }
+        
+        // Kare Nefes Alma için zamanlayıcı
+        let timerSquare;
+        let isRunningSquare = false;
+        let timeLeftSquare = 300; // 5 dakika
+        let phaseSquare = 0; // 0: nefes al, 1: tut, 2: nefes ver, 3: bekle
+        let phaseTimeSquare = 0;
+        
+        document.getElementById('start-square').addEventListener('click', function() {
+            if (!isRunningSquare) {
+                isRunningSquare = true;
+                timerSquare = setInterval(updateTimerSquare, 1000);
+                startBreathingAnimationSquare();
+            }
+        });
+        
+        document.getElementById('pause-square').addEventListener('click', function() {
+            clearInterval(timerSquare);
+            isRunningSquare = false;
+        });
+        
+        document.getElementById('reset-square').addEventListener('click', function() {
+            clearInterval(timerSquare);
+            isRunningSquare = false;
+            timeLeftSquare = 300;
+            phaseSquare = 0;
+            phaseTimeSquare = 0;
+            updateDisplaySquare();
+            resetBreathingAnimationSquare();
+        });
+        
+        function updateTimerSquare() {
+            if (timeLeftSquare <= 0) {
+                clearInterval(timerSquare);
+                isRunningSquare = false;
+                return;
+            }
+            
+            timeLeftSquare--;
+            phaseTimeSquare++;
+            
+            // Faz değişimlerini kontrol et
+            if (phaseSquare === 0 && phaseTimeSquare >= 4) { // Nefes alma fazı
+                phaseSquare = 1;
+                phaseTimeSquare = 0;
+            } else if (phaseSquare === 1 && phaseTimeSquare >= 4) { // Tutma fazı
+                phaseSquare = 2;
+                phaseTimeSquare = 0;
+            } else if (phaseSquare === 2 && phaseTimeSquare >= 4) { // Nefes verme fazı
+                phaseSquare = 3;
+                phaseTimeSquare = 0;
+            } else if (phaseSquare === 3 && phaseTimeSquare >= 4) { // Bekleme fazı
+                phaseSquare = 0;
+                phaseTimeSquare = 0;
+            }
+            
+            updateDisplaySquare();
+        }
+        
+        function updateDisplaySquare() {
+            const minutes = Math.floor(timeLeftSquare / 60);
+            const seconds = timeLeftSquare % 60;
+            document.getElementById('timer-square').textContent = `${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+            
+            // Faz bilgisini güncelle
+            const breathText = document.getElementById('breath-text-square');
+            const phaseText = document.getElementById('phase-text-square');
+            
+            switch(phaseSquare) {
+                case 0:
+                    breathText.textContent = "Nefes Al";
+                    phaseText.textContent = `${4 - phaseTimeSquare} saniye`;
+                    break;
+                case 1:
+                    breathText.textContent = "Tut";
+                    phaseText.textContent = `${4 - phaseTimeSquare} saniye`;
+                    break;
+                case 2:
+                    breathText.textContent = "Nefes Ver";
+                    phaseText.textContent = `${4 - phaseTimeSquare} saniye`;
+                    break;
+                case 3:
+                    breathText.textContent = "Bekle";
+                    phaseText.textContent = `${4 - phaseTimeSquare} saniye`;
+                    break;
+            }
+        }
+        
+        function startBreathingAnimationSquare() {
+            const circle = document.getElementById('circle-square');
+            
+            const animation = setInterval(() => {
+                if (!isRunningSquare) {
+                    clearInterval(animation);
+                    return;
+                }
+                
+                switch(phaseSquare) {
+                    case 0: // Nefes al (4 saniye)
+                        circle.style.transform = "scale(1.2)";
+                        break;
+                    case 1: // Tut (4 saniye)
+                        // Ölçek sabit kalır
+                        break;
+                    case 2: // Nefes ver (4 saniye)
+                        circle.style.transform = "scale(1)";
+                        break;
+                    case 3: // Bekle (4 saniye)
+                        // Ölçek sabit kalır
+                        break;
+                }
+            }, 100);
+        }
+        
+        function resetBreathingAnimationSquare() {
+            const circle = document.getElementById('circle-square');
+            const breathText = document.getElementById('breath-text-square');
+            const phaseText = document.getElementById('phase-text-square');
+            
+            circle.style.transform = "scale(1)";
+            breathText.textContent = "Nefes Al";
+            phaseText.textContent = "4 saniye";
+        }
+    </script>
+</body>
+</html>
